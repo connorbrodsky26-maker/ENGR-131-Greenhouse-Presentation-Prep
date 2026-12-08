@@ -1499,3 +1499,268 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   How-to-Prep Reassurance Banner
+   ========================================================================== */
+.prep-reassurance-banner {
+  background: linear-gradient(135deg, rgba(207, 185, 145, 0.14) 0%, var(--bg-surface) 75%);
+  border: 1px solid var(--gold-border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 13px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.prep-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #0b0f17;
+  background: var(--gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.prep-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  flex: 1 1 320px;
+}
+
+/* ==========================================================================
+   3x5 Notecard Cheat Sheet (Front & Back)
+   ========================================================================== */
+.notecard-section {
+  background: linear-gradient(160deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+  border: 1px solid var(--sp-border, var(--border-strong));
+  border-top: 4px solid var(--sp-color, var(--gold));
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.notecard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.notecard-summary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--sp-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.notecard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.index-card {
+  background: #faf8f2;
+  color: #161b26;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  border-top: 5px solid var(--sp-color);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.index-card-top {
+  padding: 10px 15px 9px;
+  border-bottom: 2px solid #dc2626;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.index-card-side {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.index-card-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.index-card-body {
+  padding: 13px 16px 16px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(148, 163, 184, 0.24) 27px,
+    rgba(148, 163, 184, 0.24) 28px
+  );
+  flex: 1;
+}
+
+.index-card-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.index-card-list li + li {
+  margin-top: 8px;
+}
+
+.index-card-list code {
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+}
+
+.index-card-sublist {
+  margin: 5px 0 0;
+  padding-left: 16px;
+  font-size: 0.84rem;
+  color: #334155;
+}
+
+.btn-copy.copied {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #6ee7b7;
+}
+
+@media (max-width: 860px) {
+  .notecard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Print-All-4-Notecards Stylesheet
+   ========================================================================== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: 0;
+  }
+
+  .mini-timer-bar,
+  .container,
+  .lightbox {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet-header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .print-sheet-header h1 {
+    margin: 0;
+    font-size: 14pt;
+    color: #0f172a;
+  }
+
+  .print-sheet-header span {
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  .print-speaker-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .print-speaker-title {
+    margin: 0 0 8px;
+    font-size: 11pt;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    border-left: 5px solid var(--sp-color, #334155);
+    padding-left: 8px;
+  }
+
+  .print-two-sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .print-card-side {
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #ffffff;
+  }
+
+  .print-side-hdr {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid #dc2626;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .print-card-side ul {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 8.6pt;
+    line-height: 1.38;
+    color: #1e293b;
+  }
+
+  .print-card-side li + li {
+    margin-top: 4px;
+  }
+}
