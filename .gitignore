@@ -1,0 +1,10 @@
+# Ignore coursework source files, reports, scripts, and unused plots
+*.docx
+*.pdf
+*.py
+*.csv
+*.yml
+*.md
+__pycache__/
+plot3_actuator_effort.png
+plot4_persol_comparison.png

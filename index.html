@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GHU-2 Presentation Prep Hub — Purdue ENGR 13100 Team 29</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Mini Timer Bar (shown when rehearsal timer is running or paused mid-run) -->
+  <div id="miniTimerBar" class="mini-timer-bar" aria-live="polite">
+    <div class="mini-timer-left">
+      <span id="miniTimerDot" class="mini-timer-dot"></span>
+      <span id="miniTimerClock" class="mini-timer-clock">0:00 / 6:00</span>
+      <span id="miniTimerSpeaker" class="badge">Speaker 1</span>
+      <span id="miniTimerAlert" style="font-size:0.84rem;font-weight:700;"></span>
+    </div>
+    <div class="mini-timer-actions">
+      <button id="miniToggleBtn" class="btn btn-sm" type="button">Pause</button>
+      <button id="miniJumpTimerBtn" class="btn btn-sm btn-primary" type="button">Open Live Timer</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Command Header -->
+    <header class="command-header">
+      <div class="header-top">
+        <div>
+          <div class="brand-eyebrow">Purdue ENGR 13100 • Team 29 • Assignment 20.4</div>
+          <h1 class="header-title">The Martian Greenhouse — GHU-2 Presentation Prep</h1>
+          <p class="header-subtitle">
+            Milestone 5 Project Presentation command center: exact 6-minute speaking flow, slide previews, Feynman-style system guides, verified M4 numbers, and live handoff rehearsal.
+          </p>
+        </div>
+
+        <div class="header-stats">
+          <div class="stat-pill">
+            <div class="stat-pill-label">Total Time</div>
+            <div class="stat-pill-val">6:00 (360s)</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Slides</div>
+            <div class="stat-pill-val">7 Ordered</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Acceptance</div>
+            <div class="stat-pill-val" style="color:#34d399;">11 / 11 PASS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strict Speaker Color Legend (clickable shortcuts to speaker tabs) -->
+      <div class="speaker-legend" aria-label="Speaker Color Legend">
+        <button class="legend-chip speaker-thomas" type="button" data-jump-tab="thomas">
+          <span class="legend-dot"></span>
+          <span>1. Thomas Czerwinski — Slides 1 &amp; 2 (1:40)</span>
+        </button>
+        <button class="legend-chip speaker-andres" type="button" data-jump-tab="andres">
+          <span class="legend-dot"></span>
+          <span>2. Andres Caillaux — Slides 3 &amp; 5 (1:50)</span>
+        </button>
+        <button class="legend-chip speaker-nick" type="button" data-jump-tab="nick">
+          <span class="legend-dot"></span>
+          <span>3. Nicholas (Nick) Roesset — Slide 4 (0:55)</span>
+        </button>
+        <button class="legend-chip speaker-connor" type="button" data-jump-tab="connor">
+          <span class="legend-dot"></span>
+          <span>4. Connor Brodsky — Slides 6 &amp; 7 (1:35)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top 6-Tab Navigation -->
+    <nav class="tab-nav" role="tablist" aria-label="Presentation Prep Sections">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="master">
+        <span class="tab-dot"></span>Master Timeline &amp; Slide Order
+      </button>
+      <button class="tab-btn speaker-thomas" type="button" role="tab" aria-selected="false" data-tab="thomas" data-speaker="thomas">
+        <span class="tab-dot"></span>1. Thomas (Problem &amp; Design)
+      </button>
+      <button class="tab-btn speaker-andres" type="button" role="tab" aria-selected="false" data-tab="andres" data-speaker="andres">
+        <span class="tab-dot"></span>2. Andres (Code &amp; CO2 Faults)
+      </button>
+      <button class="tab-btn speaker-nick" type="button" role="tab" aria-selected="false" data-tab="nick" data-speaker="nick">
+        <span class="tab-dot"></span>3. Nick (Evidence &amp; Storm Temp)
+      </button>
+      <button class="tab-btn speaker-connor" type="button" role="tab" aria-selected="false" data-tab="connor" data-speaker="connor">
+        <span class="tab-dot"></span>4. Connor (Humidity &amp; Takeaways)
+      </button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="qa">
+        <span class="tab-dot"></span>Mission Control Q&amp;A + Live Timer
+      </button>
+    </nav>
+
+    <!-- Dynamic Tab Content Root -->
+    <main id="tabContent" aria-live="polite"></main>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Plot Preview">
+    <div class="lightbox-content">
+      <div class="lightbox-header">
+        <strong id="lightboxTitle">Plot Preview</strong>
+        <button id="lightboxClose" class="btn btn-sm" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
