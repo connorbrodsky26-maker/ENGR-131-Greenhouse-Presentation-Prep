@@ -18,16 +18,18 @@
       colorHex: "#10B981",
       slidesLabel: "Slide 1",
       timeRange: "0:00 – 0:50",
-      sayOutLoud: [
-        "<strong>Slide 1 (Intro — The Problem):</strong> Hi everyone, we're Team 29, and we designed the environmental control system for GHU-2 on Mars.",
-        "<strong>Why GHU-1 Failed:</strong> The first greenhouse's main CO2 sensor froze at a low reading (<code>430 ppm</code>), tricking the code into pumping CO2 non-stop into a sealed cabin until the software crashed, the heater turned off, and the lettuce froze.",
-        "<strong>How GHU-2 Fixes It:</strong> Our system pairs better wall insulation with smart Python software that checks for broken sensors and protects the crop through dust storms."
+      parts: [
+        {
+          label: "Slide 1: The Problem (0:00 – 0:50)",
+          mainIdea: "Introduce our team, explain how a frozen CO2 sensor crashed the first greenhouse (GHU-1), and show how GHU-2 fixes it.",
+          slideNums: [1]
+        }
       ],
       notecard: [
         "<strong>GHU-1 freeze value:</strong> K30 stuck at <code>430 ppm</code> (below <code>800–1000 ppm</code> target).",
         "<strong>CO2 spike:</strong> <code>&gt; 5,000 ppm</code> crew toxicity limit for <code>5,600+ minutes</code>.",
         "<strong>Thermal crash:</strong> Cabin dropped to <code>-50 °C</code> (below <code>5 °C</code> lethal limit for <code>2 hours</code>).",
-        "<strong>Handoff to Thomas:</strong> “Next, Thomas will walk through the hardware we picked and how our control code works.”"
+        "<strong>Handoff to Thomas:</strong> “Next, Thomas will walk through our hardware choice and how our code works.”"
       ]
     },
     thomas: {
@@ -39,10 +41,17 @@
       colorHex: "#3B82F6",
       slidesLabel: "Slides 2, 3 & 5",
       timeRange: "0:50 – 2:35 & 3:30 – 4:20",
-      sayOutLoud: [
-        "<strong>Slide 2 (Hardware &amp; WDM Winner):</strong> We picked Aerogel walls—which cut night heat loss in half—and a lighter <code>2000 W</code> heater instead of the heavy <code>3000 W</code> option. Our design won our Weighted Decision Matrix <code>4.80</code> to <code>2.75</code> and stayed <code>41.5 kg</code> under the <code>600 kg</code> launch weight limit.",
-        "<strong>Slide 3 (How the Code Works):</strong> Every 60 seconds, our code reads the sensors and runs four separate Python files (<code>co2</code>, <code>leds</code>, <code>heater</code>, and <code>pump</code>) while saving 5 values in memory so every run is repeatable. Our heater uses PI control that pauses its memory at <code>100%</code> power so it never overheats the room after sunrise, and we skipped derivative control so sensor noise doesn't make the heater jitter.",
-        "<strong>Slide 5 (CO2 Sensor-Fault Code &amp; Proof):</strong> During testing, both CO2 sensors glitched—the main K30 froze flat and the backup SCD41 drifted off. Our code checks whether a sensor is frozen or drifting, picks the honest one, and locks the CO2 valve at <code>980 ppm</code> so it never gets dangerous for astronauts. On the graph, actual CO2 (black line) stayed right inside <code>800–1000 ppm</code> through every cyan freeze and red drift window."
+      parts: [
+        {
+          label: "Part 1 — Slides 2 & 3 (0:50 – 2:35)",
+          mainIdea: "Explain why we picked Aerogel walls + the 2000 W heater (Slide 2), and walk through how our 4 Python files run every 60 seconds (Slide 3).",
+          slideNums: [2, 3]
+        },
+        {
+          label: "Part 2 — Slide 5 (3:30 – 4:20)",
+          mainIdea: "Explain how our code tells a frozen sensor apart from a drifting sensor, keeping CO2 safe and inside 800–1000 ppm.",
+          slideNums: [5]
+        }
       ],
       notecard: [
         "<strong>WDM Score:</strong> <code>4.80</code> vs. <code>2.75</code> (show final scores only, not the whole table).",
@@ -65,9 +74,12 @@
       colorHex: "#F59E0B",
       slidesLabel: "Slide 4",
       timeRange: "2:35 – 3:30",
-      sayOutLoud: [
-        "<strong>Slide 4 (Acceptance Scoreboard):</strong> Our controller passed all <code>11</code> acceptance checks across every test mission and kept <code>100%</code> of the lettuce alive for all <code>30</code> days.",
-        "<strong>Slide 4 (Dust-Storm Temperature &amp; LEDs):</strong> Point to the orange storm bar (Sols 17–19)—even when a dust storm blocked <code>97%</code> of sunlight, our grow lights automatically boosted light above the <code>150</code> minimum while our heater held the room steady at <code>23 °C</code> during the day and <code>18 °C</code> at night."
+      parts: [
+        {
+          label: "Slide 4: Acceptance Results & Storm Temperature (2:35 – 3:30)",
+          mainIdea: "Show that we passed all 11 acceptance tests and point to the temperature graph proving the room stayed warm during the dust storm.",
+          slideNums: [4]
+        }
       ],
       notecard: [
         "<strong>Scoreboard:</strong> <code>11/11</code> checks passed | <code>30/30</code> sols survived (needed <code>&ge; 28/30</code>).",
@@ -85,9 +97,12 @@
       colorHex: "#8B5CF6",
       slidesLabel: "Slides 6 & 7",
       timeRange: "4:20 – 6:00",
-      sayOutLoud: [
-        "<strong>Slide 6 (Humidity Recommendation):</strong> The client asked for <code>40–60%</code> humidity, but GHU-2 has no dehumidifier and no vent—and watering the plants naturally raises humidity. So our water pump pauses whenever humidity goes above <code>62%</code> (unless the soil gets dangerously dry), keeping us in the target range nearly half the time—almost double the <code>25%</code> requirement.",
-        "<strong>Slide 7 (What We Learned):</strong> We learned two big things: first, machines in a closed greenhouse affect each other—lights add heat, and water adds humidity. Second, testing one change at a time across multiple random runs caught bad ideas early before they hurt our score."
+      parts: [
+        {
+          label: "Slides 6 & 7: Humidity & What We Learned (4:20 – 6:00)",
+          mainIdea: "Explain why humidity couldn't stay at 40–60% full-time without a dehumidifier (Slide 6), and share one problem lesson and one process lesson (Slide 7).",
+          slideNums: [6, 7]
+        }
       ],
       notecard: [
         "<strong>Humidity:</strong> <code>~49.6%</code> of ticks in <code>40–60% RH</code> (needed <code>&ge; 25%</code>). Recommendation: keep <code>&ge; 25%</code> target unless Mission Control adds a dehumidifier.",
@@ -106,13 +121,14 @@
       durationSec: 50,
       timeRange: "0:00–0:50",
       shortTitle: "The Problem (Intro)",
-      title: "Slide 1 — The Problem (Intro)",
+      title: "Slide 1 — The Problem",
       cues: [
-        "Hi everyone, we're Team 29, and we designed the environmental control system for GHU-2 on Mars.",
-        "GHU-1's main CO2 sensor froze at 430 ppm, tricking the code into pumping CO2 non-stop until the software crashed, the heater turned off, and the lettuce froze (-50 °C).",
-        "GHU-2 pairs better wall insulation with smart Python software that checks for broken sensors and protects the crop through dust storms."
+        "Introduce Team 29 and GHU-2 on Mars.",
+        "GHU-1's K30 froze at 430 ppm, pumping CO2 past 5,000 ppm until it crashed and froze at -50 °C.",
+        "GHU-2 pairs better insulation with Python fault-checking code."
       ],
-      handoff: "Next, Thomas will walk through the hardware we picked and how our control code works."
+      transcript: "Hi everyone, we're Team 29, and we designed the control system for GHU-2 on Mars. Before building anything, we looked at why the first greenhouse, GHU-1, failed. Its main CO2 sensor froze at a low reading of 430 ppm, which tricked the system into pumping CO2 non-stop into a sealed room. Once CO2 passed the 5,000 ppm safety limit, the software crashed, the heater shut off, and the cabin dropped to minus 50 degrees—freezing the lettuce. To fix this on GHU-2, we paired better wall insulation with smart Python code that catches broken sensors and keeps the crop alive through dust storms. Next, Thomas will walk through our hardware choice and how our code works.",
+      handoff: "Next, Thomas will walk through our hardware choice and how our code works."
     },
     {
       num: 2,
@@ -124,9 +140,10 @@
       shortTitle: "Hardware & WDM Choice",
       title: "Slide 2 — Hardware & WDM Choice",
       cues: [
-        "We picked Aerogel walls (cuts night heat loss in half) and a lighter 2000 W heater instead of the heavy 3000 W option.",
-        "Our design won our Weighted Decision Matrix 4.80 to 2.75 and stayed 41.5 kg under the 600 kg launch weight limit (558.51 kg total)."
+        "Aerogel walls (cuts heat loss in half) + lighter 2000 W heater beat the heavy 3000 W option.",
+        "Won Weighted Decision Matrix 4.80 to 2.75 at 558.5 kg (41+ kg under 600 kg limit)."
       ],
+      transcript: "For our hardware, we had to keep the greenhouse warm on freezing Martian nights without going over the 600-kilogram launch weight limit. Instead of using a heavy 3,000-watt heater, we picked Aerogel wall insulation—which cuts heat loss in half—paired with a lighter 2,000-watt heater. In our Weighted Decision Matrix, this design beat the heavier option 4.80 to 2.75 and kept our total launch mass at 558.5 kilograms, giving us over 41 kilograms of safety margin.",
       handoff: "Next, I'll show how our code controls all four machines every 60 seconds."
     },
     {
@@ -136,13 +153,14 @@
       endSec: 155,
       durationSec: 55,
       timeRange: "1:40–2:35",
-      shortTitle: "How the Code Works (60s Loop)",
-      title: "Slide 3 — How the Code Works (60s Loop)",
+      shortTitle: "How the Code Works",
+      title: "Slide 3 — How the Code Works",
       cues: [
-        "Every 60 seconds, our code reads the sensors and runs four separate Python files (co2, leds, heater, pump) while saving 5 values in memory so runs are repeatable.",
-        "Our heater uses PI control that pauses its memory at 100% power so it doesn't overheat after sunrise, and skips derivative control so sensor noise doesn't cause jitter."
+        "Every 60 seconds, reads sensors and runs 4 Python files (co2, leds, heater, pump) with 5 saved state values.",
+        "Heater uses PI control that pauses memory at 100% power and skips derivative control to avoid noise jitter."
       ],
-      handoff: "Now Nick will walk through our test scoreboard and how temperature held steady during a dust storm."
+      transcript: "For our software, every 60 seconds the controller reads the sensors and runs four separate Python files for the CO2 valve, grow lights, heater, and water pump. It saves five values in a state dictionary so every run behaves the exact same way. Two design choices we're really proud of are in the heater and CO2 loops: our heater uses PI control that pauses its memory whenever it hits 100% power so it doesn't overheat the room at sunrise, and we left out derivative control so noisy temperature readings don't make the heater jitter. Now Nick will show our overall test results and how the system handled a dust storm.",
+      handoff: "Now Nick will show our overall test results and how the system handled a dust storm."
     },
     {
       num: 4,
@@ -151,13 +169,14 @@
       endSec: 210,
       durationSec: 55,
       timeRange: "2:35–3:30",
-      shortTitle: "Scoreboard & Dust-Storm Temp",
-      title: "Slide 4 — Scoreboard & Dust-Storm Temp",
+      shortTitle: "Acceptance & Storm Temp",
+      title: "Slide 4 — Acceptance Results & Storm Temperature",
       cues: [
-        "Our controller passed all 11 acceptance checks across every test mission and kept 100% of the lettuce alive for all 30 days.",
-        "Point to the orange storm bar (Sols 17–19): even with 97% sunlight blocked, grow lights boosted PAR above 150 while the heater held 23 °C day / 18 °C night."
+        "Passed 11/11 checks across every test mission with 30/30 days crop survival.",
+        "Orange 5-sol storm blocked 97% sunlight; LEDs stayed > 150 and heater held 23 °C day / 18 °C night (99.8% within ±2 °C)."
       ],
-      handoff: "Back to Thomas to explain how our CO2 code handled frozen and drifting sensors."
+      transcript: "Our controller passed all 11 acceptance checks across every test mission and kept 100% of the lettuce alive for all 30 days. If you look at the temperature graph, the orange shaded area shows a 5-sol dust storm that blocked 97% of the sunlight. Even during the storm, our grow lights automatically boosted light above the 150 survival minimum, and our heater held the room steady at 23 degrees during the day and 18 degrees at night—staying within two degrees of our target 99.8% of the time. Now Thomas will explain how our code handled CO2 sensor failures.",
+      handoff: "Now Thomas will explain how our code handled CO2 sensor failures."
     },
     {
       num: 5,
@@ -166,13 +185,14 @@
       endSec: 260,
       durationSec: 50,
       timeRange: "3:30–4:20",
-      shortTitle: "CO2 Sensor-Fault Code & Proof",
-      title: "Slide 5 — CO2 Sensor-Fault Code & Proof",
+      shortTitle: "CO2 Sensor-Fault Proof",
+      title: "Slide 5 — CO2 Sensor-Fault Proof",
       cues: [
-        "Both CO2 sensors glitched in testing: K30 froze flat (cyan bands) and SCD41 drifted off (red bands).",
-        "Our code checks whether a sensor is frozen or drifting, picks the honest one, locks the valve at 980 ppm, and kept actual CO2 inside 800–1000 ppm (81.5%–93.4%) with 0 unsafe events."
+        "Gap > 150 ppm + K30 stuck 2 min -> use SCD41; K30 changing -> SCD41 drifting, trust K30.",
+        "980 ppm hard shutoff kept actual CO2 (black line) in 800–1,000 ppm up to 93% of the mission with 0 unsafe spikes."
       ],
-      handoff: "Next, Connor will cover our humidity recommendation and what our team learned."
+      transcript: "During commissioning and simulation tests, both CO2 sensors glitched—the main K30 sensor froze flat, while the backup SCD41 sensor drifted off by up to 400 ppm. To handle both problems, our code checks if the sensors disagree by more than 150 ppm. If the main sensor is stuck at the exact same number for two minutes, we know it's frozen and switch to the backup. If the main sensor is still changing while they disagree, we know the backup is drifting and trust the main sensor. Combined with a hard valve shutoff at 980 ppm, this kept actual CO2—shown by the black line—inside the 800 to 1,000 ppm target band up to 93% of the mission with zero unsafe spikes. Next, Connor will cover humidity and what we learned.",
+      handoff: "Next, Connor will cover humidity and what we learned."
     },
     {
       num: 6,
@@ -184,10 +204,11 @@
       shortTitle: "Humidity Recommendation",
       title: "Slide 6 — Humidity Recommendation",
       cues: [
-        "The client asked for 40–60% humidity, but GHU-2 has no dehumidifier or vent—and watering the plants naturally raises humidity.",
-        "Our pump pauses whenever humidity goes above 62% (unless soil drops below 0.16), staying in-band ~49.6% of the time—almost double the 25% requirement."
+        "Client asked for 40–60% RH, but GHU-2 has no dehumidifier or vent and watering adds moisture.",
+        "Pump pauses above 62% RH (unless soil < 0.16), hitting ~49.6% in-band — recommend keeping 25% benchmark."
       ],
-      handoff: "To wrap up, here are the two biggest lessons we learned from the problem and our process."
+      transcript: "The client originally asked for 40 to 60% relative humidity, but GHU-2 has no dehumidifier and no vent—and watering the plants naturally adds moisture to the air. Because we can't remove humidity, holding 40 to 60% all the time isn't physically possible with this hardware. Instead, our pump code pauses watering whenever humidity goes above 62%, unless the soil gets dangerously dry. That kept humidity in the target range nearly half the mission—almost double the 25% acceptance requirement—so we recommend keeping the 25% benchmark unless Mission Control adds a dehumidifier.",
+      handoff: "Finally, here are our two biggest takeaways from the problem and our process."
     },
     {
       num: 7,
@@ -199,10 +220,11 @@
       shortTitle: "What We Learned",
       title: "Slide 7 — What We Learned",
       cues: [
-        "Problem lesson: machines in a closed greenhouse affect each other—lights add heat, and water adds humidity.",
-        "Process lesson: testing one change at a time across multiple random runs caught bad ideas early (like reverting Kp_T = 25)."
+        "Problem: machines in a sealed greenhouse affect each other (lights add heat, watering adds humidity).",
+        "Process: testing one change across multiple random runs caught bad guesses early (reverted Kp_T = 25)."
       ],
-      handoff: "Thank you — Team 29 is happy to take your questions."
+      transcript: "Finally, we had two big takeaways from this project. On the engineering problem itself, we learned that subsystems in a sealed greenhouse affect each other—lights add extra heat, and watering adds humidity—so you can't tune each machine in isolation. On our team's process, we learned that testing one small change at a time across multiple random runs beats guessing. For example, when we raised our heater gain from 20 to 25, sensor noise actually made our temperature error worse, so we caught it immediately and reverted it. Thank you, and we're happy to take any questions.",
+      handoff: "Thank you, and we're happy to take any questions."
     }
   ];
 
@@ -273,6 +295,10 @@
     return SLIDES[SLIDES.length - 1];
   }
 
+  function getSlideByNum(num) {
+    return SLIDES.find((s) => s.num === num);
+  }
+
   function stripHtml(html) {
     const tmp = document.createElement("div");
     tmp.innerHTML = html;
@@ -308,6 +334,7 @@
     const order = ["andres", "thomas", "nick", "connor"];
     const blocksHtml = order.map((id) => {
       const sp = SPEAKERS[id];
+      const mainIdeasHtml = sp.parts.map((p) => `<li><strong>${p.label}:</strong> ${p.mainIdea}</li>`).join("");
       return `
         <div class="print-speaker-block">
           <h2 class="print-speaker-title" style="border-left-color:${sp.colorHex};">
@@ -316,11 +343,11 @@
           </h2>
           <div class="print-two-sides">
             <div class="print-card-side">
-              <div class="print-side-hdr">WHAT TO SAY OUT LOUD</div>
-              <ul>${renderBulletItems(sp.sayOutLoud)}</ul>
+              <div class="print-side-hdr">MAIN IDEA</div>
+              <ul>${mainIdeasHtml}</ul>
             </div>
             <div class="print-card-side">
-              <div class="print-side-hdr">NUMBERS FOR YOUR NOTECARD</div>
+              <div class="print-side-hdr">QUICK NUMBERS NOTECARD</div>
               <ul>${renderBulletItems(sp.notecard)}</ul>
             </div>
           </div>
@@ -458,7 +485,7 @@
               <div class="mock-score-pill"><strong>11 / 11</strong><span>All Seeds</span></div>
               <div class="mock-score-pill"><strong>30 / 30</strong><span>Sols Alive</span></div>
               <div class="mock-score-pill"><strong>~0.15 °C</strong><span>Sim MAE</span></div>
-              <div class="mock-score-pill"><strong>99.77%</strong><span>Within ±2 °C</span></div>
+              <div class="mock-score-pill"><strong>99.8%</strong><span>Within ±2 °C</span></div>
             </div>
           </div>`;
 
@@ -517,11 +544,11 @@
             <div class="mock-takeaway-list">
               <div class="mock-takeaway-item">
                 <span class="mock-takeaway-tag tag-problem">PROBLEM</span>
-                <span>Machines in a closed greenhouse affect each other — lights add heat, and water adds humidity.</span>
+                <span>Subsystems in a sealed greenhouse affect each other — lights add extra heat, and watering adds humidity.</span>
               </div>
               <div class="mock-takeaway-item">
                 <span class="mock-takeaway-tag tag-process">PROCESS</span>
-                <span>Testing one change at a time across multiple random runs caught bad ideas early (reverted <code>Kp_T = 25</code>).</span>
+                <span>Testing one small change at a time across multiple random runs caught bad guesses early (reverted <code>Kp_T = 25</code>).</span>
               </div>
             </div>
           </div>`;
@@ -556,7 +583,6 @@
 
     const slidesHtml = SLIDES.map((s) => {
       const sp = SPEAKERS[s.speaker];
-      const nextSpeakerLabel = s.num < 7 ? `Next: ${SPEAKERS[SLIDES[s.num].speaker].shortName}` : "Q&A";
       return `
         <article id="slide-card-${s.num}" class="slide-card ${sp.colorClass}">
           <div class="slide-card-header">
@@ -578,10 +604,12 @@
               <ul class="cues-list">
                 ${s.cues.map((c) => `<li>${c}</li>`).join("")}
               </ul>
-              <div class="slide-handoff">
-                <strong>Handoff (${nextSpeakerLabel}):</strong> “${s.handoff}”
-              </div>
             </div>
+          </div>
+
+          <div class="transcript-box ${sp.colorClass}">
+            <div class="transcript-label">What You Need To Say</div>
+            <p class="transcript-quote">“${s.transcript}”</p>
           </div>
         </article>
       `;
@@ -609,6 +637,33 @@
     const ownedSlides = SLIDES.filter((s) => s.speaker === speakerId);
     const gridClass = ownedSlides.length === 1 ? "member-slide-grid single" : "member-slide-grid";
 
+    const partsHtml = sp.parts.map((part) => {
+      const transcriptsHtml = part.slideNums.map((num) => {
+        const slide = getSlideByNum(num);
+        return `
+          <div class="transcript-part">
+            <div class="transcript-part-header">
+              <span class="transcript-part-title">${slide.title}</span>
+              <span class="badge badge-mono">${slide.timeRange} (${slide.durationSec}s)</span>
+            </div>
+            <p class="transcript-quote">“${slide.transcript}”</p>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div style="margin-bottom:14px;">
+          ${sp.parts.length > 1 ? `<div style="font-size:0.84rem;font-weight:800;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">${part.label}</div>` : ""}
+          <div class="main-idea-callout">
+            <strong>Main Idea:</strong> ${part.mainIdea}
+          </div>
+          <div class="transcript-parts">
+            ${transcriptsHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+
     const previewsHtml = ownedSlides.map((s) => {
       const wideClass = ownedSlides.length === 3 && s.num === 5 ? "wide" : "";
       return `
@@ -624,50 +679,51 @@
 
     return `
       <div class="member-blocks ${sp.colorClass}">
-        <!-- Block 1: When You Speak & Your Slides -->
+        <!-- Block 1 (Featured): What You Need To Say -->
         <section class="member-block">
           <div class="block-header">
             <h2 class="block-title">
               <span class="block-num">1</span>
-              <span>When You Speak &amp; Your Slides</span>
+              <span>What You Need To Say</span>
             </h2>
-            <button class="btn btn-sm" type="button" data-jump-timer="${ownedSlides[0].startSec}">Practice from ${fmtTime(ownedSlides[0].startSec)}</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-copy" type="button" data-copy-transcript="${sp.id}">Copy Transcript</button>
+              <button class="btn btn-sm" type="button" data-jump-timer="${ownedSlides[0].startSec}">Practice from ${fmtTime(ownedSlides[0].startSec)}</button>
+            </div>
           </div>
           <div class="member-meta-row">
             <span class="badge badge-speaker ${sp.colorClass}"><span class="badge-dot"></span>${sp.name}</span>
             <span class="badge">${sp.slidesLabel}</span>
             <span class="badge badge-mono">${sp.timeRange}</span>
           </div>
-          <div class="${gridClass}">
-            ${previewsHtml}
-          </div>
+          ${partsHtml}
         </section>
 
-        <!-- Block 2: What to Say Out Loud -->
+        <!-- Block 2: Quick Numbers Notecard -->
         <section class="member-block">
           <div class="block-header">
             <h2 class="block-title">
               <span class="block-num">2</span>
-              <span>What to Say Out Loud</span>
-            </h2>
-          </div>
-          <ul class="say-list">
-            ${sp.sayOutLoud.map((b) => `<li>${b}</li>`).join("")}
-          </ul>
-        </section>
-
-        <!-- Block 3: Numbers for Your Notecard -->
-        <section class="member-block">
-          <div class="block-header">
-            <h2 class="block-title">
-              <span class="block-num">3</span>
-              <span>Numbers for Your Notecard</span>
+              <span>Quick Numbers Notecard</span>
             </h2>
             <button class="btn btn-sm btn-copy" type="button" data-copy-notecard="${sp.id}">Copy Notecard</button>
           </div>
           <ul class="notecard-list">
             ${renderBulletItems(sp.notecard)}
           </ul>
+        </section>
+
+        <!-- Block 3: Your Slides & Timing -->
+        <section class="member-block">
+          <div class="block-header">
+            <h2 class="block-title">
+              <span class="block-num">3</span>
+              <span>Your Slides &amp; Timing</span>
+            </h2>
+          </div>
+          <div class="${gridClass}">
+            ${previewsHtml}
+          </div>
         </section>
       </div>
     `;
@@ -754,6 +810,11 @@
 
         <div class="timer-segments" aria-label="Jump to slide block">
           ${segmentsHtml}
+        </div>
+
+        <div class="transcript-box ${activeSpeaker.colorClass}">
+          <div class="transcript-label">What You Need To Say — ${activeSlide.title} (${activeSpeaker.shortName})</div>
+          <p class="transcript-quote">“${activeSlide.transcript}”</p>
         </div>
       </section>
 
@@ -857,22 +918,13 @@
     updateMiniTimerBar();
   }
 
-  function copyNotecardText(speakerId, btnEl) {
-    const sp = SPEAKERS[speakerId];
-    if (!sp) return;
-    const text = [
-      `${sp.name.toUpperCase()} (${sp.slidesLabel} | ${sp.timeRange})`,
-      ...sp.notecard.map((line) =>
-        line.startsWith("sub:") ? `  - ${stripHtml(line.slice(4))}` : `* ${stripHtml(line)}`
-      )
-    ].join("\n");
-
+  function writeClipboard(text, btnEl, resetLabel) {
     const markCopied = () => {
       if (!btnEl) return;
       btnEl.textContent = "Copied!";
       btnEl.classList.add("copied");
       window.setTimeout(() => {
-        btnEl.textContent = "Copy Notecard";
+        btnEl.textContent = resetLabel;
         btnEl.classList.remove("copied");
       }, 2000);
     };
@@ -886,6 +938,32 @@
       fallbackCopy(text);
       markCopied();
     }
+  }
+
+  function copyTranscriptText(speakerId, btnEl) {
+    const sp = SPEAKERS[speakerId];
+    if (!sp) return;
+    const lines = [`${sp.name.toUpperCase()} — WHAT YOU NEED TO SAY (${sp.slidesLabel} | ${sp.timeRange})`];
+    sp.parts.forEach((part) => {
+      lines.push("", part.label, `Main Idea: ${part.mainIdea}`);
+      part.slideNums.forEach((num) => {
+        const s = getSlideByNum(num);
+        lines.push(`${s.title} (${s.timeRange}): "${s.transcript}"`);
+      });
+    });
+    writeClipboard(lines.join("\n"), btnEl, "Copy Transcript");
+  }
+
+  function copyNotecardText(speakerId, btnEl) {
+    const sp = SPEAKERS[speakerId];
+    if (!sp) return;
+    const text = [
+      `${sp.name.toUpperCase()} (${sp.slidesLabel} | ${sp.timeRange})`,
+      ...sp.notecard.map((line) =>
+        line.startsWith("sub:") ? `  - ${stripHtml(line.slice(4))}` : `* ${stripHtml(line)}`
+      )
+    ].join("\n");
+    writeClipboard(text, btnEl, "Copy Notecard");
   }
 
   function fallbackCopy(text) {
@@ -952,9 +1030,15 @@
       return;
     }
 
-    const copyBtn = e.target.closest("[data-copy-notecard]");
-    if (copyBtn) {
-      copyNotecardText(copyBtn.dataset.copyNotecard, copyBtn);
+    const copyTranscriptBtn = e.target.closest("[data-copy-transcript]");
+    if (copyTranscriptBtn) {
+      copyTranscriptText(copyTranscriptBtn.dataset.copyTranscript, copyTranscriptBtn);
+      return;
+    }
+
+    const copyNotecardBtn = e.target.closest("[data-copy-notecard]");
+    if (copyNotecardBtn) {
+      copyNotecardText(copyNotecardBtn.dataset.copyNotecard, copyNotecardBtn);
       return;
     }
 

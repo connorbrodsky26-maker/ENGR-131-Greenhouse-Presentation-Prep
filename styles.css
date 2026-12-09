@@ -990,6 +990,79 @@ code {
 }
 
 /* ==========================================================================
+   What You Need To Say — Spoken Transcript & Main Idea
+   ========================================================================== */
+.main-idea-callout {
+  background: var(--sp-bg);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.main-idea-callout strong {
+  color: var(--sp-color);
+  margin-right: 4px;
+}
+
+.transcript-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transcript-part {
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--sp-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.transcript-part-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.transcript-part-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--sp-color);
+}
+
+.transcript-box {
+  margin-top: 14px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--sp-color);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+}
+
+.transcript-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sp-color);
+  margin-bottom: 6px;
+}
+
+.transcript-quote {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
    Tab 6: Compact Timer & Q&A Flashcards
    ========================================================================== */
 .timer-console {
