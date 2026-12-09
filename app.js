@@ -1,6 +1,6 @@
 /* ==========================================================================
    GHU-2 Presentation Hub — Purdue ENGR 13100 Team 29
-   Streamlined slide order, 3-block speaker pages, and 6-minute timer.
+   Speaker order: Andres (S1) -> Thomas (S2,3,5) -> Nick (S4) -> Connor (S6,7)
    ========================================================================== */
 
 (() => {
@@ -9,66 +9,71 @@
   const TOTAL_SECONDS = 360;
 
   const SPEAKERS = {
-    thomas: {
-      id: "thomas",
-      order: 1,
-      name: "Thomas Czerwinski",
-      shortName: "Thomas",
-      colorClass: "speaker-thomas",
-      colorHex: "#3B82F6",
-      slidesLabel: "Slides 1 & 2",
-      timeRange: "0:00 – 1:40",
-      sayOutLoud: [
-        "<strong>Slide 1 (The Problem):</strong> GHU-1's main CO2 sensor froze at a low reading (<code>430 ppm</code>), tricking it into over-pumping CO2 until the code crashed, the heater shut off, and the lettuce froze.",
-        "<strong>Slide 2 (Hardware Choice):</strong> We chose Aerogel walls (cuts night heat loss in half) and a lighter <code>2000 W</code> heater instead of the heavy <code>3000 W</code> option.",
-        "<strong>Slide 2 (WDM Winner):</strong> Our design won our Weighted Decision Matrix <code>4.80</code> to <code>2.75</code> and stayed <code>41.5 kg</code> under the <code>600 kg</code> weight limit."
-      ],
-      notecard: [
-        "<strong>GHU-1 crash:</strong> CO2 stuck at <code>430 ppm</code> &rarr; <code>&gt;5,000 ppm</code> for <code>5,600+ min</code> &rarr; cabin dropped to <code>-50 °C</code> (<code>&lt;5 °C</code> for <code>2 hrs</code>).",
-        "<strong>WDM Score:</strong> <code>4.80</code> vs. <code>2.75</code> (final scores only).",
-        "<strong>Total Launch Mass:</strong> <code>558.51 kg / 600.0 kg max</code> (<code>345.60 kg</code> Aerogel + <code>6.00 kg</code> heater + <code>206.91 kg</code> storm battery).",
-        "<strong>Your M4 tune:</strong> Lowered CO2 sensor gap limit from <code>200</code> to <code>150 ppm</code> &rarr; CO2 in-band rose to <code>85.5%–92.9%</code>."
-      ]
-    },
     andres: {
       id: "andres",
-      order: 2,
+      order: 1,
       name: "Andres Caillaux",
       shortName: "Andres",
       colorClass: "speaker-andres",
       colorHex: "#10B981",
-      slidesLabel: "Slides 3 & 5",
-      timeRange: "1:40 – 2:35 & 3:30 – 4:25",
+      slidesLabel: "Slide 1",
+      timeRange: "0:00 – 0:50",
       sayOutLoud: [
-        "<strong>Slide 3 (How the Code Works):</strong> Every 60 seconds, our code checks the sensors and updates all four actuators (CO2 valve, LEDs, heater, pump) while saving 5 values in memory so runs are repeatable.",
-        "<strong>Slide 3 (Best Design Choices):</strong> Separating a frozen sensor from a drifting sensor, using anti-windup PI heating without noisy derivative control, and shutting off the CO2 valve at <code>980 ppm</code> for crew safety.",
-        "<strong>Slide 5 (CO2 Proof):</strong> On the graph, cyan bands are K30 freezes and red bands are SCD41 drifts—our code ignored both broken sensors and kept actual CO2 inside <code>800–1000 ppm</code>."
+        "<strong>Slide 1 (Intro — The Problem):</strong> Hi everyone, we're Team 29, and we designed the environmental control system for GHU-2 on Mars.",
+        "<strong>Why GHU-1 Failed:</strong> The first greenhouse's main CO2 sensor froze at a low reading (<code>430 ppm</code>), tricking the code into pumping CO2 non-stop into a sealed cabin until the software crashed, the heater turned off, and the lettuce froze.",
+        "<strong>How GHU-2 Fixes It:</strong> Our system pairs better wall insulation with smart Python software that checks for broken sensors and protects the crop through dust storms."
       ],
       notecard: [
-        "<strong>CO2 Sensor Rule:</strong> If gap <code>&gt; 150 ppm</code> AND K30 is stuck for <code>&ge; 2 min</code> &rarr; use SCD41. If gap <code>&gt; 150 ppm</code> while K30 is moving &rarr; SCD41 is drifting, use K30. Otherwise &rarr; average both.",
-        "<strong>Commissioning faults caught:</strong> <code>2</code> K30 freezes (<code>1209.8</code> &amp; <code>408.9 ppm</code>) + <code>9</code> SCD41 drifts (up to <code>400 ppm</code> off).",
-        "<strong>CO2 Performance:</strong> <code>81.5%–93.4%</code> in <code>800–1000 ppm</code> (needed <code>&ge; 65%</code>), hard shutoff at <code>&ge; 980 ppm</code>, <code>0</code> unsafe events (<code>&ge; 5000 ppm</code>).",
-        "<strong>Your M4 tune:</strong> Lowered heater gain <code>Kp_T</code> from <code>20</code> to <code>15</code> &rarr; cut simulator temp error from <code>0.18 °C</code> to <code>0.15 °C</code>."
+        "<strong>GHU-1 freeze value:</strong> K30 stuck at <code>430 ppm</code> (below <code>800–1000 ppm</code> target).",
+        "<strong>CO2 spike:</strong> <code>&gt; 5,000 ppm</code> crew toxicity limit for <code>5,600+ minutes</code>.",
+        "<strong>Thermal crash:</strong> Cabin dropped to <code>-50 °C</code> (below <code>5 °C</code> lethal limit for <code>2 hours</code>).",
+        "<strong>Handoff to Thomas:</strong> “Next, Thomas will walk through the hardware we picked and how our control code works.”"
+      ]
+    },
+    thomas: {
+      id: "thomas",
+      order: 2,
+      name: "Thomas Czerwinski",
+      shortName: "Thomas",
+      colorClass: "speaker-thomas",
+      colorHex: "#3B82F6",
+      slidesLabel: "Slides 2, 3 & 5",
+      timeRange: "0:50 – 2:35 & 3:30 – 4:20",
+      sayOutLoud: [
+        "<strong>Slide 2 (Hardware &amp; WDM Winner):</strong> We picked Aerogel walls—which cut night heat loss in half—and a lighter <code>2000 W</code> heater instead of the heavy <code>3000 W</code> option. Our design won our Weighted Decision Matrix <code>4.80</code> to <code>2.75</code> and stayed <code>41.5 kg</code> under the <code>600 kg</code> launch weight limit.",
+        "<strong>Slide 3 (How the Code Works):</strong> Every 60 seconds, our code reads the sensors and runs four separate Python files (<code>co2</code>, <code>leds</code>, <code>heater</code>, and <code>pump</code>) while saving 5 values in memory so every run is repeatable. Our heater uses PI control that pauses its memory at <code>100%</code> power so it never overheats the room after sunrise, and we skipped derivative control so sensor noise doesn't make the heater jitter.",
+        "<strong>Slide 5 (CO2 Sensor-Fault Code &amp; Proof):</strong> During testing, both CO2 sensors glitched—the main K30 froze flat and the backup SCD41 drifted off. Our code checks whether a sensor is frozen or drifting, picks the honest one, and locks the CO2 valve at <code>980 ppm</code> so it never gets dangerous for astronauts. On the graph, actual CO2 (black line) stayed right inside <code>800–1000 ppm</code> through every cyan freeze and red drift window."
+      ],
+      notecard: [
+        "<strong>WDM Score:</strong> <code>4.80</code> vs. <code>2.75</code> (show final scores only, not the whole table).",
+        "<strong>Total Launch Mass:</strong> <code>558.51 kg / 600.0 kg max</code> (<code>345.60 kg</code> Aerogel + <code>6.00 kg</code> heater + <code>206.91 kg</code> storm battery sized from <code>20.691 kWh</code> worst storm sol on Seed 7 Sol 10).",
+        "<strong>Heater PI (<code>heater.py</code>):</strong> <code>Kp_T = 15</code>, <code>Ki_T = 0.025</code>, <code>~1,140 W</code> night demand (<code>43%</code> spare capacity on <code>2000 W</code> heater).",
+        "<strong>CO2 Trust Rule (<code>co2.py</code> — top Q&amp;A question):</strong>",
+        "sub:If gap <code>&gt; 150 ppm</code> AND K30 is unchanged for <code>&ge; 2 min</code> &rarr; K30 is frozen &rarr; use SCD41.",
+        "sub:If gap <code>&gt; 150 ppm</code> while K30 is changing &rarr; SCD41 is drifting &rarr; use K30.",
+        "sub:Otherwise &rarr; average both sensors.",
+        "<strong>CO2 Results:</strong> Caught <code>2</code> K30 freezes (<code>1209.8</code> &amp; <code>408.9 ppm</code>) + <code>9</code> SCD41 drifts (up to <code>400 ppm</code> off); kept CO2 in <code>800–1000 ppm</code> for <code>81.5%–93.4%</code> of mission (needed <code>&ge; 65%</code>); <code>0</code> toxicity events (<code>&ge; 5000 ppm</code>).",
+        "<strong>Your M4 tunes:</strong> Lowered CO2 gap limit (<code>diff_limit</code>) <code>200 &rarr; 150 ppm</code>, and Andres lowered heater <code>Kp_T</code> <code>20 &rarr; 15</code> (cutting temp error to <code>~0.15 °C</code>)."
       ]
     },
     nick: {
       id: "nick",
       order: 3,
-      name: "Nick Roesset",
+      name: "Nicholas (Nick) Roesset",
       shortName: "Nick",
       colorClass: "speaker-nick",
       colorHex: "#F59E0B",
       slidesLabel: "Slide 4",
       timeRange: "2:35 – 3:30",
       sayOutLoud: [
-        "<strong>Slide 4 (Acceptance Results):</strong> Our controller passed all <code>11</code> acceptance checks across every test seed and kept the lettuce alive for all <code>30</code> days.",
-        "<strong>Slide 4 (Dust-Storm Temp):</strong> Point to the orange storm bar (Sols 17–19)—even when a dust storm blocked <code>97%</code> of sunlight, our grow lights kept canopy light above <code>150</code> and our heater held <code>23 °C</code> day / <code>18 °C</code> night."
+        "<strong>Slide 4 (Acceptance Scoreboard):</strong> Our controller passed all <code>11</code> acceptance checks across every test mission and kept <code>100%</code> of the lettuce alive for all <code>30</code> days.",
+        "<strong>Slide 4 (Dust-Storm Temperature &amp; LEDs):</strong> Point to the orange storm bar (Sols 17–19)—even when a dust storm blocked <code>97%</code> of sunlight, our grow lights automatically boosted light above the <code>150</code> minimum while our heater held the room steady at <code>23 °C</code> during the day and <code>18 °C</code> at night."
       ],
       notecard: [
         "<strong>Scoreboard:</strong> <code>11/11</code> checks passed | <code>30/30</code> sols survived (needed <code>&ge; 28/30</code>).",
-        "<strong>Temperature:</strong> <code>~0.15 °C</code> simulator MAE (<code>&lt; 2.5 °C</code> limit) | <code>99.77%</code> of ticks within <code>±2 °C</code> of target.",
-        "<strong>Grow LEDs:</strong> Daytime boost <code>0.8 * (250 - PAR)</code>, <code>0%</code> at night, capped at <code>30%</code> if temp <code>&gt; 28 °C</code> so lights don't overheat the cabin.",
-        "<strong>Your M4 tune:</strong> Cut K30 freeze wait time from <code>3</code> ticks down to <code>2</code> ticks &rarr; caught freezes 1 minute faster (<code>85.9%–93.0%</code> CO2 in-band)."
+        "<strong>Temperature Accuracy:</strong> <code>~0.15 °C</code> simulator MAE (<code>&lt; 2.5 °C</code> limit) | <code>99.77%</code> of ticks within <code>±2 °C</code> of target.",
+        "<strong>Grow LEDs (<code>leds.py</code>):</strong> Daytime boost <code>0.8 * (250 - PAR)</code>, <code>0%</code> at night, capped at <code>30%</code> if temp <code>&gt; 28 °C</code> so lights don't overheat the cabin; <code>0</code> low-light sols.",
+        "<strong>Your M4 tune:</strong> Cut K30 freeze wait time (<code>stuck_count_limit</code>) from <code>3</code> ticks down to <code>2</code> ticks &rarr; caught freezes 1 minute faster (<code>85.9%–93.0%</code> CO2 in-band)."
       ]
     },
     connor: {
@@ -79,15 +84,15 @@
       colorClass: "speaker-connor",
       colorHex: "#8B5CF6",
       slidesLabel: "Slides 6 & 7",
-      timeRange: "4:25 – 6:00",
+      timeRange: "4:20 – 6:00",
       sayOutLoud: [
-        "<strong>Slide 6 (Humidity Recommendation):</strong> The client asked for <code>40–60%</code> humidity, but GHU-2 has no dehumidifier or vent and watering adds moisture—so our pump pauses watering above <code>62% RH</code> (unless the soil gets too dry) and hits <code>~49.6%</code> in-band, nearly double the <code>25%</code> requirement.",
-        "<strong>Slide 7 (What We Learned):</strong> (1) Problem takeaway: machines affect each other in a sealed room (lights add heat, water adds humidity). (2) Process takeaway: testing changes across multiple random seeds caught bad ideas early."
+        "<strong>Slide 6 (Humidity Recommendation):</strong> The client asked for <code>40–60%</code> humidity, but GHU-2 has no dehumidifier and no vent—and watering the plants naturally raises humidity. So our water pump pauses whenever humidity goes above <code>62%</code> (unless the soil gets dangerously dry), keeping us in the target range nearly half the time—almost double the <code>25%</code> requirement.",
+        "<strong>Slide 7 (What We Learned):</strong> We learned two big things: first, machines in a closed greenhouse affect each other—lights add heat, and water adds humidity. Second, testing one change at a time across multiple random runs caught bad ideas early before they hurt our score."
       ],
       notecard: [
         "<strong>Humidity:</strong> <code>~49.6%</code> of ticks in <code>40–60% RH</code> (needed <code>&ge; 25%</code>). Recommendation: keep <code>&ge; 25%</code> target unless Mission Control adds a dehumidifier.",
-        "<strong>Pump Rules:</strong> <code>80%</code> pump if soil <code>&lt; 0.16</code> (drought protection), <code>40%</code> if soil <code>&lt; 0.25</code> AND RH <code>&le; 62%</code>, <code>0%</code> otherwise.",
-        "<strong>Your M4 tune (great Q&amp;A example):</strong> Tested raising heater <code>Kp_T</code> from <code>20</code> to <code>25</code> &rarr; sensor noise made temp error worse (<code>0.18 °C</code> &rarr; <code>0.23 °C</code>), so reverted back to <code>20</code>."
+        "<strong>Pump Rules (<code>pump.py</code>):</strong> <code>80%</code> pump if soil <code>&lt; 0.16</code> (drought protection), <code>40%</code> if soil <code>&lt; 0.25</code> AND RH <code>&le; 62%</code>, <code>0%</code> otherwise.",
+        "<strong>Your M4 tune (great Q&amp;A story):</strong> Tested raising heater <code>Kp_T</code> from <code>20</code> to <code>25</code> &rarr; sensor noise made temp error worse (<code>0.18 °C &rarr; 0.23 °C</code>), so we reverted it back to <code>20</code>."
       ]
     }
   };
@@ -95,18 +100,19 @@
   const SLIDES = [
     {
       num: 1,
-      speaker: "thomas",
+      speaker: "andres",
       startSec: 0,
       endSec: 50,
       durationSec: 50,
       timeRange: "0:00–0:50",
-      shortTitle: "The Problem",
-      title: "Slide 1 — The Problem",
+      shortTitle: "The Problem (Intro)",
+      title: "Slide 1 — The Problem (Intro)",
       cues: [
-        "GHU-1's main CO2 sensor froze at 430 ppm, tricking it into pumping too much CO2 (>5,000 ppm for 5,600+ min).",
-        "When it unfroze, the code crashed, shut off the heater, and froze the lettuce at -50 °C.",
-        "GHU-2 fixes both with dual-sensor CO2 checking, a 980 ppm shutoff, and Aerogel insulation."
-      ]
+        "Hi everyone, we're Team 29, and we designed the environmental control system for GHU-2 on Mars.",
+        "GHU-1's main CO2 sensor froze at 430 ppm, tricking the code into pumping CO2 non-stop until the software crashed, the heater turned off, and the lettuce froze (-50 °C).",
+        "GHU-2 pairs better wall insulation with smart Python software that checks for broken sensors and protects the crop through dust storms."
+      ],
+      handoff: "Next, Thomas will walk through the hardware we picked and how our control code works."
     },
     {
       num: 2,
@@ -118,25 +124,25 @@
       shortTitle: "Hardware & WDM Choice",
       title: "Slide 2 — Hardware & WDM Choice",
       cues: [
-        "Aerogel walls (cuts night heat loss in half) + a lighter 2000 W heater beat the heavy 3000 W option.",
-        "Won our Weighted Decision Matrix 4.80 to 2.75 (final scores only).",
-        "Total launch mass is 558.51 kg — 41.5 kg under the 600 kg limit."
-      ]
+        "We picked Aerogel walls (cuts night heat loss in half) and a lighter 2000 W heater instead of the heavy 3000 W option.",
+        "Our design won our Weighted Decision Matrix 4.80 to 2.75 and stayed 41.5 kg under the 600 kg launch weight limit (558.51 kg total)."
+      ],
+      handoff: "Next, I'll show how our code controls all four machines every 60 seconds."
     },
     {
       num: 3,
-      speaker: "andres",
+      speaker: "thomas",
       startSec: 100,
       endSec: 155,
       durationSec: 55,
       timeRange: "1:40–2:35",
-      shortTitle: "How the Code Works",
-      title: "Slide 3 — How the Code Works",
+      shortTitle: "How the Code Works (60s Loop)",
+      title: "Slide 3 — How the Code Works (60s Loop)",
       cues: [
-        "Every 60 seconds, our code checks sensors and updates all 4 actuators while saving 5 values in memory.",
-        "Best design choices: separating frozen vs. drifting CO2 sensors, anti-windup PI heating, and a 980 ppm valve shutoff.",
-        "Gap > 150 ppm + K30 stuck ≥ 2 min → SCD41; moving K30 → K30."
-      ]
+        "Every 60 seconds, our code reads the sensors and runs four separate Python files (co2, leds, heater, pump) while saving 5 values in memory so runs are repeatable.",
+        "Our heater uses PI control that pauses its memory at 100% power so it doesn't overheat after sunrise, and skips derivative control so sensor noise doesn't cause jitter."
+      ],
+      handoff: "Now Nick will walk through our test scoreboard and how temperature held steady during a dust storm."
     },
     {
       num: 4,
@@ -145,85 +151,89 @@
       endSec: 210,
       durationSec: 55,
       timeRange: "2:35–3:30",
-      shortTitle: "Scoreboard & Storm Temp",
-      title: "Slide 4 — Scoreboard & Storm Temp",
+      shortTitle: "Scoreboard & Dust-Storm Temp",
+      title: "Slide 4 — Scoreboard & Dust-Storm Temp",
       cues: [
-        "Passed 11/11 acceptance checks across every test seed with 30/30 days crop survival.",
-        "Point to the orange storm bar (Sols 17–19): even with 97% sunlight blocked, LEDs stayed > 150 and temp held 23 °C day / 18 °C night."
-      ]
+        "Our controller passed all 11 acceptance checks across every test mission and kept 100% of the lettuce alive for all 30 days.",
+        "Point to the orange storm bar (Sols 17–19): even with 97% sunlight blocked, grow lights boosted PAR above 150 while the heater held 23 °C day / 18 °C night."
+      ],
+      handoff: "Back to Thomas to explain how our CO2 code handled frozen and drifting sensors."
     },
     {
       num: 5,
-      speaker: "andres",
+      speaker: "thomas",
       startSec: 210,
-      endSec: 265,
-      durationSec: 55,
-      timeRange: "3:30–4:25",
-      shortTitle: "CO2 Sensor-Fault Proof",
-      title: "Slide 5 — CO2 Sensor-Fault Proof",
+      endSec: 260,
+      durationSec: 50,
+      timeRange: "3:30–4:20",
+      shortTitle: "CO2 Sensor-Fault Code & Proof",
+      title: "Slide 5 — CO2 Sensor-Fault Code & Proof",
       cues: [
-        "Cyan bands = K30 freezes; red bands = SCD41 drifts.",
-        "Our code ignored both broken sensors (2 freezes, 9 drifts) and kept real CO2 in 800–1000 ppm (81.5%–93.4%) with 0 unsafe events."
-      ]
+        "Both CO2 sensors glitched in testing: K30 froze flat (cyan bands) and SCD41 drifted off (red bands).",
+        "Our code checks whether a sensor is frozen or drifting, picks the honest one, locks the valve at 980 ppm, and kept actual CO2 inside 800–1000 ppm (81.5%–93.4%) with 0 unsafe events."
+      ],
+      handoff: "Next, Connor will cover our humidity recommendation and what our team learned."
     },
     {
       num: 6,
       speaker: "connor",
-      startSec: 265,
-      endSec: 315,
+      startSec: 260,
+      endSec: 310,
       durationSec: 50,
-      timeRange: "4:25–5:15",
+      timeRange: "4:20–5:10",
       shortTitle: "Humidity Recommendation",
       title: "Slide 6 — Humidity Recommendation",
       cues: [
-        "Client asked for 40–60% RH, but GHU-2 has no dehumidifier or vent and watering adds moisture.",
-        "Pausing the pump above 62% RH (unless soil < 0.16) hits ~49.6% in-band — nearly double the 25% target."
-      ]
+        "The client asked for 40–60% humidity, but GHU-2 has no dehumidifier or vent—and watering the plants naturally raises humidity.",
+        "Our pump pauses whenever humidity goes above 62% (unless soil drops below 0.16), staying in-band ~49.6% of the time—almost double the 25% requirement."
+      ],
+      handoff: "To wrap up, here are the two biggest lessons we learned from the problem and our process."
     },
     {
       num: 7,
       speaker: "connor",
-      startSec: 315,
+      startSec: 310,
       endSec: 360,
-      durationSec: 45,
-      timeRange: "5:15–6:00",
+      durationSec: 50,
+      timeRange: "5:10–6:00",
       shortTitle: "What We Learned",
       title: "Slide 7 — What We Learned",
       cues: [
-        "Problem takeaway: machines affect each other in a sealed room (lights add heat, water adds humidity).",
-        "Process takeaway: testing changes across multiple random seeds caught bad ideas early (e.g., reverting Kp_T = 25)."
-      ]
+        "Problem lesson: machines in a closed greenhouse affect each other—lights add heat, and water adds humidity.",
+        "Process lesson: testing one change at a time across multiple random runs caught bad ideas early (like reverting Kp_T = 25)."
+      ],
+      handoff: "Thank you — Team 29 is happy to take your questions."
     }
   ];
 
   const QNA_FLASHCARDS = [
     {
       id: "Q1",
-      speaker: "andres",
-      owner: "Andres",
+      speaker: "thomas",
+      owner: "Thomas",
       q: "1. How does your controller pick which CO2 sensor to trust?",
-      a: "If the sensors disagree by > 150 ppm AND the K30 is stuck at the same value for ≥ 2 min, K30 is frozen so we use SCD41. If they disagree by > 150 ppm while K30 is moving, SCD41 is drifting so we trust K30 (otherwise we average both)."
+      a: "If the sensors disagree by over 150 ppm AND the main K30 stays unchanged for 2+ minutes, K30 is frozen so we use the backup SCD41. If they disagree by over 150 ppm while K30 is moving, SCD41 is drifting so we trust K30 (otherwise we average both)."
     },
     {
       id: "Q2",
-      speaker: "andres",
-      owner: "Andres / Thomas",
-      q: "2. Why PI heater instead of PID, and how do you prevent windup?",
-      a: "DHT22 temperature readings have noise, and PID's derivative term amplifies that noise into heater chatter. Our PI controller stops integrating temp error whenever the raw heater command saturates (< 0% or > 100%)."
+      speaker: "thomas",
+      owner: "Thomas",
+      q: "2. Why PI heater instead of PID, and how do you stop post-night overheating?",
+      a: "Temperature readings have small sensor noise, and PID derivative control makes the heater jitter on that noise. Our PI heater pauses its integral memory whenever power hits 0% or 100%, so it doesn't overshoot after sunrise."
     },
     {
       id: "Q3",
       speaker: "thomas",
       owner: "Thomas",
       q: "3. How did you get 558.51 kg launch mass?",
-      a: "345.60 kg Aerogel glazing (8.0 kg/m² × 43.2 m²) + 6.00 kg 2000 W heater + 206.91 kg battery sized to the worst dust-storm day (20.691 kWh on Seed 7 Sol 10) = 558.51 kg (41.49 kg under 600 kg)."
+      a: "345.60 kg Aerogel walls + 6.00 kg 2000 W heater + 206.91 kg storm battery sized from our worst storm day (20.691 kWh on Seed 7 Sol 10) = 558.51 kg, leaving 41.49 kg under the 600 kg limit."
     },
     {
       id: "Q4",
       speaker: "connor",
       owner: "Connor",
       q: "4. Why couldn't humidity stay in 40–60% all the time?",
-      a: "GHU-2 has no dehumidifier or vent, and irrigation adds moisture continuously. Locking out watering above 62% RH (unless soil < 0.16) achieves ~49.6% in-band, nearly double the ≥ 25% benchmark."
+      a: "GHU-2 has no dehumidifier and no air vent, and watering plants adds moisture into the cabin. Pausing the pump above 62% RH (unless soil < 0.16) keeps us in-band ~49.6% of the time, nearly double the 25% requirement."
     }
   ];
 
@@ -234,6 +244,7 @@
   const revealedFlashcards = new Set();
 
   const tabContentEl = document.getElementById("tabContent");
+  const printableNotecardsEl = document.getElementById("printableNotecards");
   const tabButtons = document.querySelectorAll(".tab-btn");
   const jumpButtons = document.querySelectorAll("[data-jump-tab]");
   const miniTimerBar = document.getElementById("miniTimerBar");
@@ -266,6 +277,64 @@
     const tmp = document.createElement("div");
     tmp.innerHTML = html;
     return (tmp.textContent || tmp.innerText || "").trim();
+  }
+
+  function renderBulletItems(items, subClass = "notecard-sublist") {
+    let html = "";
+    let i = 0;
+    while (i < items.length) {
+      const item = items[i];
+      if (item.startsWith("sub:")) {
+        i += 1;
+        continue;
+      }
+      let subHtml = "";
+      let j = i + 1;
+      const subItems = [];
+      while (j < items.length && items[j].startsWith("sub:")) {
+        subItems.push(`<li>${items[j].slice(4)}</li>`);
+        j += 1;
+      }
+      if (subItems.length > 0) {
+        subHtml = `<ul class="${subClass}">${subItems.join("")}</ul>`;
+      }
+      html += `<li>${item}${subHtml}</li>`;
+      i = j;
+    }
+    return html;
+  }
+
+  function renderPrintableNotecards() {
+    const order = ["andres", "thomas", "nick", "connor"];
+    const blocksHtml = order.map((id) => {
+      const sp = SPEAKERS[id];
+      return `
+        <div class="print-speaker-block">
+          <h2 class="print-speaker-title" style="border-left-color:${sp.colorHex};">
+            <span>#${sp.order} ${sp.name} — ${sp.slidesLabel}</span>
+            <span>Time: ${sp.timeRange}</span>
+          </h2>
+          <div class="print-two-sides">
+            <div class="print-card-side">
+              <div class="print-side-hdr">WHAT TO SAY OUT LOUD</div>
+              <ul>${renderBulletItems(sp.sayOutLoud)}</ul>
+            </div>
+            <div class="print-card-side">
+              <div class="print-side-hdr">NUMBERS FOR YOUR NOTECARD</div>
+              <ul>${renderBulletItems(sp.notecard)}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    printableNotecardsEl.innerHTML = `
+      <div class="print-sheet-header">
+        <h1>Purdue ENGR 13100 Team 29 — GHU-2 Presentation Notecards</h1>
+        <span>6:00 Total • Andres &rarr; Thomas &rarr; Nick &rarr; Thomas &rarr; Connor</span>
+      </div>
+      ${blocksHtml}
+    `;
   }
 
   function renderSlideMockup(slideNum) {
@@ -329,7 +398,7 @@
               </div>
             </div>
             <div class="mock-banner">
-              Aerogel glazing + 2000 W PI heater beat Twin-Wall + 3000 W PID (4.80 vs. 2.75).
+              Aerogel walls + 2000 W PI heater beat Twin-Wall + 3000 W PID (4.80 vs. 2.75).
             </div>
           </div>`;
 
@@ -337,8 +406,8 @@
         return `
           <div class="slide-mockup">
             <div>
-              <div class="mock-eyebrow">03 • CONTROL ARCHITECTURE</div>
-              <h4 class="mock-title">60s Control Tick Flowchart</h4>
+              <div class="mock-eyebrow">03 • CONTROL LOOP</div>
+              <h4 class="mock-title">60-Second Control Flowchart</h4>
             </div>
             <div class="mock-flow-row">
               <div class="mock-flow-step">
@@ -349,7 +418,7 @@
               <div class="mock-flow-step">
                 <div class="mock-step-tag">STEP 2</div>
                 <div class="mock-step-name">Grow LEDs</div>
-                <div class="mock-step-desc">PAR → 250; 30% cap &gt; 28 °C.</div>
+                <div class="mock-step-desc">PAR &rarr; 250; 30% cap &gt; 28 °C.</div>
               </div>
               <div class="mock-flow-step">
                 <div class="mock-step-tag">STEP 3</div>
@@ -359,7 +428,7 @@
               <div class="mock-flow-step">
                 <div class="mock-step-tag">STEP 4</div>
                 <div class="mock-step-name">Water Pump</div>
-                <div class="mock-step-desc">Dry soil &amp; RH ≤ 62%.</div>
+                <div class="mock-step-desc">Dry soil &amp; RH &le; 62%.</div>
               </div>
             </div>
             <div class="mock-banner">
@@ -378,7 +447,7 @@
         return `
           <div class="slide-mockup">
             <div>
-              <div class="mock-eyebrow">04 • ACCEPTANCE &amp; STORM TEMP</div>
+              <div class="mock-eyebrow">04 • SCOREBOARD &amp; STORM TEMP</div>
               <h4 class="mock-title">11/11 Checks &amp; Dust-Storm Temp</h4>
             </div>
             <div class="mock-plot-box" data-zoom-src="./plot1_temperature_tracking.png" data-zoom-title="Plot 1: Temperature Tracking vs. Sol (Seed 42)">
@@ -398,7 +467,7 @@
           <div class="slide-mockup">
             <div>
               <div class="mock-eyebrow">05 • CO2 FAULT PROOF</div>
-              <h4 class="mock-title">CO2 Sensor-Fault Rejection</h4>
+              <h4 class="mock-title">CO2 Sensor-Fault Code &amp; Proof</h4>
             </div>
             <div class="mock-plot-box" data-zoom-src="./plot2_co2_sensor_faults.png" data-zoom-title="Plot 2: CO2 Concentration and Sensor Fault Windows (Seed 42)">
               <img src="./plot2_co2_sensor_faults.png" alt="CO2 concentration showing K30 freeze windows and SCD41 drift windows ignored" loading="lazy" />
@@ -408,7 +477,7 @@
               <div class="mock-score-pill"><strong>2 Freezes</strong><span>K30 Ignored</span></div>
               <div class="mock-score-pill"><strong>9 Drifts</strong><span>SCD41 Ignored</span></div>
               <div class="mock-score-pill"><strong>81.5–93.4%</strong><span>In 800–1000</span></div>
-              <div class="mock-score-pill"><strong>0 Events</strong><span>≥ 5,000 ppm</span></div>
+              <div class="mock-score-pill"><strong>0 Events</strong><span>&ge; 5,000 ppm</span></div>
             </div>
           </div>`;
 
@@ -430,7 +499,7 @@
               </div>
               <div class="mock-tri-card">
                 <h5 style="color:#0f766e;">Recommendation</h5>
-                <p>Keep ≥ 25% target; 62% RH pump pause.</p>
+                <p>Keep &ge; 25% target; 62% RH pump pause.</p>
               </div>
             </div>
             <div class="mock-banner">
@@ -448,11 +517,11 @@
             <div class="mock-takeaway-list">
               <div class="mock-takeaway-item">
                 <span class="mock-takeaway-tag tag-problem">PROBLEM</span>
-                <span>Machines affect each other in a sealed room (lights add heat, water adds humidity).</span>
+                <span>Machines in a closed greenhouse affect each other — lights add heat, and water adds humidity.</span>
               </div>
               <div class="mock-takeaway-item">
                 <span class="mock-takeaway-tag tag-process">PROCESS</span>
-                <span>Testing changes across multiple random seeds caught bad ideas early (reverted <code>Kp_T = 25</code>).</span>
+                <span>Testing one change at a time across multiple random runs caught bad ideas early (reverted <code>Kp_T = 25</code>).</span>
               </div>
             </div>
           </div>`;
@@ -487,6 +556,7 @@
 
     const slidesHtml = SLIDES.map((s) => {
       const sp = SPEAKERS[s.speaker];
+      const nextSpeakerLabel = s.num < 7 ? `Next: ${SPEAKERS[SLIDES[s.num].speaker].shortName}` : "Q&A";
       return `
         <article id="slide-card-${s.num}" class="slide-card ${sp.colorClass}">
           <div class="slide-card-header">
@@ -508,6 +578,9 @@
               <ul class="cues-list">
                 ${s.cues.map((c) => `<li>${c}</li>`).join("")}
               </ul>
+              <div class="slide-handoff">
+                <strong>Handoff (${nextSpeakerLabel}):</strong> “${s.handoff}”
+              </div>
             </div>
           </div>
         </article>
@@ -516,6 +589,10 @@
 
     return `
       <section class="card timeline-card">
+        <div class="timeline-header">
+          <h2 class="timeline-title">6-Minute Timeline (Andres &rarr; Thomas &rarr; Nick &rarr; Thomas &rarr; Connor)</h2>
+          <button id="printNotecardsBtn" class="btn btn-sm" type="button">Print All 4 Notecards</button>
+        </div>
         <div class="timeline-bar" role="region" aria-label="6-minute presentation timeline">
           ${timelineBlocksHtml}
         </div>
@@ -532,15 +609,18 @@
     const ownedSlides = SLIDES.filter((s) => s.speaker === speakerId);
     const gridClass = ownedSlides.length === 1 ? "member-slide-grid single" : "member-slide-grid";
 
-    const previewsHtml = ownedSlides.map((s) => `
-      <div class="member-slide-item">
-        <div class="member-slide-cap">
-          <span>${s.title}</span>
-          <span class="badge badge-mono">${s.timeRange} (${s.durationSec}s)</span>
+    const previewsHtml = ownedSlides.map((s) => {
+      const wideClass = ownedSlides.length === 3 && s.num === 5 ? "wide" : "";
+      return `
+        <div class="member-slide-item ${wideClass}">
+          <div class="member-slide-cap">
+            <span>${s.title}</span>
+            <span class="badge badge-mono">${s.timeRange} (${s.durationSec}s)</span>
+          </div>
+          ${renderSlideMockup(s.num)}
         </div>
-        ${renderSlideMockup(s.num)}
-      </div>
-    `).join("");
+      `;
+    }).join("");
 
     return `
       <div class="member-blocks ${sp.colorClass}">
@@ -586,7 +666,7 @@
             <button class="btn btn-sm btn-copy" type="button" data-copy-notecard="${sp.id}">Copy Notecard</button>
           </div>
           <ul class="notecard-list">
-            ${sp.notecard.map((b) => `<li>${b}</li>`).join("")}
+            ${renderBulletItems(sp.notecard)}
           </ul>
         </section>
       </div>
@@ -782,7 +862,9 @@
     if (!sp) return;
     const text = [
       `${sp.name.toUpperCase()} (${sp.slidesLabel} | ${sp.timeRange})`,
-      ...sp.notecard.map((line) => `* ${stripHtml(line)}`)
+      ...sp.notecard.map((line) =>
+        line.startsWith("sub:") ? `  - ${stripHtml(line.slice(4))}` : `* ${stripHtml(line)}`
+      )
     ].join("\n");
 
     const markCopied = () => {
@@ -865,6 +947,11 @@
   });
 
   tabContentEl.addEventListener("click", (e) => {
+    if (e.target.id === "printNotecardsBtn") {
+      window.print();
+      return;
+    }
+
     const copyBtn = e.target.closest("[data-copy-notecard]");
     if (copyBtn) {
       copyNotecardText(copyBtn.dataset.copyNotecard, copyBtn);
@@ -942,6 +1029,8 @@
       flashcardEl.click();
     }
   });
+
+  renderPrintableNotecards();
 
   const initialHash = window.location.hash.replace("#", "");
   if (initialHash === "master" || initialHash === "qa" || SPEAKERS[initialHash]) {

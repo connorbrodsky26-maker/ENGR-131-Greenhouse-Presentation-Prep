@@ -420,6 +420,21 @@ code {
   padding: 16px 18px;
 }
 
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.timeline-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
 .timeline-bar {
   display: flex;
   width: 100%;
@@ -825,6 +840,9 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .cues-list {
@@ -836,6 +854,18 @@ code {
 
 .cues-list li + li {
   margin-top: 9px;
+}
+
+.slide-handoff {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+}
+
+.slide-handoff strong {
+  color: var(--sp-color);
+  margin-right: 4px;
 }
 
 /* ==========================================================================
@@ -907,6 +937,10 @@ code {
   gap: 8px;
 }
 
+.member-slide-item.wide {
+  grid-column: 1 / -1;
+}
+
 .member-slide-cap {
   display: flex;
   justify-content: space-between;
@@ -942,6 +976,17 @@ code {
 
 .notecard-list li + li {
   margin-top: 9px;
+}
+
+.notecard-sublist {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.notecard-sublist li + li {
+  margin-top: 4px;
 }
 
 /* ==========================================================================
@@ -1193,5 +1238,110 @@ code {
 
   .flashcards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Print All 4 Notecards
+   ========================================================================== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: 0;
+  }
+
+  .mini-timer-bar,
+  .container,
+  .lightbox {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet-header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .print-sheet-header h1 {
+    margin: 0;
+    font-size: 13pt;
+    color: #0f172a;
+  }
+
+  .print-sheet-header span {
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  .print-speaker-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+
+  .print-speaker-title {
+    margin: 0 0 8px;
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    border-left: 5px solid #334155;
+    padding-left: 8px;
+  }
+
+  .print-two-sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .print-card-side {
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 7px 10px;
+    background: #ffffff;
+  }
+
+  .print-side-hdr {
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid #dc2626;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+
+  .print-card-side ul {
+    margin: 0;
+    padding-left: 15px;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    color: #1e293b;
+  }
+
+  .print-card-side li + li {
+    margin-top: 3px;
   }
 }

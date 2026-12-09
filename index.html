@@ -15,7 +15,7 @@
     <div class="mini-timer-left">
       <span id="miniTimerDot" class="mini-timer-dot"></span>
       <span id="miniTimerClock" class="mini-timer-clock">0:00 / 6:00</span>
-      <span id="miniTimerSpeaker" class="badge">Slide 1: Thomas</span>
+      <span id="miniTimerSpeaker" class="badge">Slide 1: Andres</span>
       <span id="miniTimerAlert" class="mini-timer-alert"></span>
     </div>
     <div class="mini-timer-actions">
@@ -51,13 +51,13 @@
 
       <!-- Clickable 4-Speaker Color Key -->
       <div class="speaker-legend" aria-label="Speaker Color Key">
-        <button class="legend-chip speaker-thomas" type="button" data-jump-tab="thomas">
-          <span class="legend-dot"></span>
-          <span>1. Thomas — Slides 1 &amp; 2 (0:00–1:40)</span>
-        </button>
         <button class="legend-chip speaker-andres" type="button" data-jump-tab="andres">
           <span class="legend-dot"></span>
-          <span>2. Andres — Slides 3 &amp; 5 (1:40–2:35, 3:30–4:25)</span>
+          <span>1. Andres — Slide 1 (0:00–0:50)</span>
+        </button>
+        <button class="legend-chip speaker-thomas" type="button" data-jump-tab="thomas">
+          <span class="legend-dot"></span>
+          <span>2. Thomas — Slides 2, 3 &amp; 5 (0:50–2:35, 3:30–4:20)</span>
         </button>
         <button class="legend-chip speaker-nick" type="button" data-jump-tab="nick">
           <span class="legend-dot"></span>
@@ -65,7 +65,7 @@
         </button>
         <button class="legend-chip speaker-connor" type="button" data-jump-tab="connor">
           <span class="legend-dot"></span>
-          <span>4. Connor — Slides 6 &amp; 7 (4:25–6:00)</span>
+          <span>4. Connor — Slides 6 &amp; 7 (4:20–6:00)</span>
         </button>
       </div>
     </header>
@@ -75,17 +75,17 @@
       <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="master">
         <span class="tab-dot"></span>Slide Order &amp; Timeline
       </button>
-      <button class="tab-btn speaker-thomas" type="button" role="tab" aria-selected="false" data-tab="thomas" data-speaker="thomas">
-        <span class="tab-dot"></span>1. Thomas
-      </button>
       <button class="tab-btn speaker-andres" type="button" role="tab" aria-selected="false" data-tab="andres" data-speaker="andres">
-        <span class="tab-dot"></span>2. Andres
+        <span class="tab-dot"></span>1. Andres (Intro)
+      </button>
+      <button class="tab-btn speaker-thomas" type="button" role="tab" aria-selected="false" data-tab="thomas" data-speaker="thomas">
+        <span class="tab-dot"></span>2. Thomas (Hardware &amp; Code)
       </button>
       <button class="tab-btn speaker-nick" type="button" role="tab" aria-selected="false" data-tab="nick" data-speaker="nick">
-        <span class="tab-dot"></span>3. Nick
+        <span class="tab-dot"></span>3. Nick (Storm Evidence)
       </button>
       <button class="tab-btn speaker-connor" type="button" role="tab" aria-selected="false" data-tab="connor" data-speaker="connor">
-        <span class="tab-dot"></span>4. Connor
+        <span class="tab-dot"></span>4. Connor (Humidity &amp; Wrap-Up)
       </button>
       <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="qa">
         <span class="tab-dot"></span>Timer &amp; Q&amp;A
@@ -95,6 +95,9 @@
     <!-- Dynamic Tab Content -->
     <main id="tabContent" aria-live="polite"></main>
   </div>
+
+  <!-- Print-only All 4 Notecards Sheet -->
+  <section id="printableNotecards" class="print-only" aria-hidden="true"></section>
 
   <!-- Image Zoom Lightbox -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Plot Preview">
